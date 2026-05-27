@@ -3,7 +3,7 @@
 ## Citation
 
 > Meier, E., Dubosson, M., & Fragnière, E. (2026). *Shared but Feared: A Vulnerability-Sensitive Account of Consumer Responses to Post-Crisis Service Environments*. Manuscript submitted for publication, *Journal of Retailing and Consumer Services*.  
-> Data and analysis scripts: https://doi.org/10.5281/zenodo.19347831
+> Data and analysis scripts: https://doi.org/10.5281/zenodo.19347830 (concept DOI — always resolves to the latest version)
 
 ---
 
