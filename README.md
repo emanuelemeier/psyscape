@@ -2,8 +2,8 @@
 
 ## Citation
 
-> Meier, E., Dubosson, M., & Fragnière, E. (2026). *Post-Crisis Servicescapes: Vulnerability, Avoidance, and Evaluation in Shared Service Environments*.  
-> Data and analysis scripts: Zenodo (DOI to be assigned upon upload)
+> Meier, E., Dubosson, M., & Fragnière, E. (2026). *Shared but Feared: A Vulnerability-Sensitive Account of Consumer Responses to Post-Crisis Service Environments*. Manuscript submitted for publication, *Journal of Retailing and Consumer Services*.  
+> Data and analysis scripts: https://doi.org/10.5281/zenodo.19347830 (concept DOI — always resolves to the latest version)
 
 ---
 
@@ -30,7 +30,7 @@ The shared dataset contains the full anonymised sample (N = 476). The analytic s
 │
 ├── R/
 │   ├── 01_study1.R                # Study 1: SEM mediation + multi-group H3
-│   └── 02_study2.R                # Study 2: experimental SEM + moderation
+│   └── 02_study2.R                # Study 2: 2×2 ANOVA + experimental SEM + moderation
 │
 ├── output/                        # Created by R scripts at runtime
 │   ├── figures/
@@ -86,6 +86,7 @@ source("R/02_study2.R")   # ~3–8 min
 | `output/tables/Table1_Descriptives_Correlations.doc` | APA correlation table (Table 1 in paper) |
 | `output/tables/Table2_SEM_Study1.docx` | SEM structural paths and indirect effects (Table 2) |
 | `output/tables/study2_cell_means.csv` | Cell means by condition (Study 2) |
+| `output/tables/study2_anova_satisfaction.csv` | 2 × 2 ANOVA (Type III) on shopping satisfaction (Study 2) |
 | `output/tables/study2_sem_paths.csv` | Study 2 SEM parameter estimates |
 | `output/tables/study2_simple_slopes.csv` | Simple slopes for fear × signals interaction |
 | `output/figures/Fig3_Satisfaction_Interaction.png` | Density × signals on satisfaction (Figure 3) |
@@ -128,4 +129,4 @@ See: https://creativecommons.org/licenses/by/4.0/
 
 ## Contact
 
-[emanuele.meier@hefr.ch]
+Emanuele Meier — School of Management Fribourg (HEG-FR), HES-SO University of Applied Sciences and Arts Western Switzerland — emanuele.meier@hefr.ch

@@ -1,8 +1,8 @@
 # =============================================================================
 # STUDY 2 — Servicescape Experiment: Store Density × Sanitary Signals
 #
-# Paper: "Post-Crisis Servicescapes: Vulnerability, Avoidance, and Evaluation 
-#         in Shared Service Environments"
+# Paper: "Shared but Feared: A Vulnerability-Sensitive Account of Consumer
+#         Responses to Post-Crisis Service Environments"
 #
 # Design:  2 (Density: High vs. Low) × 2 (Sanitary signals: Present vs. Absent)
 #          between-subjects, N = 425 (same filtered sample as Study 1)
@@ -132,6 +132,43 @@ cell_means <- db2 %>%
 message("\nCell means (paper reports LDNS/LDYS M_sat ≈ 4.69/4.63; HDNS ≈ 3.46, HDYS ≈ 4.22):")
 print(cell_means)
 write.csv(cell_means, "output/tables/study2_cell_means.csv", row.names = FALSE)
+
+
+# -----------------------------------------------------------------------------
+# 3b. PRIMARY FACTORIAL ANALYSIS — 2 × 2 ANOVA ON SHOPPING SATISFACTION
+# -----------------------------------------------------------------------------
+# Reviewer 2: for a fully-crossed 2 × 2 design the primary inferential test is a
+# two-way ANOVA. We report Type III tests using orthogonal (sum-to-zero)
+# contrasts; the SEM (Section 5) is retained as a complementary mediation test.
+# Paper: density            F(1, 412) = 31.34, p < .001, eta2p = .07
+#        signals            F(1, 412) =  5.73, p = .017, eta2p = .01
+#        density × signals  F(1, 412) =  7.78, p = .006, eta2p = .02
+
+aov_sat <- lm(shopping_satisfaction ~ density_f * signals_f, data = db2,
+              contrasts = list(density_f = contr.sum, signals_f = contr.sum))
+
+# Type III tests via marginal single-term deletion (base R; equivalent to
+# car::Anova(type = 3) under orthogonal contrasts)
+anova_sat <- drop1(aov_sat, ~ density_f * signals_f, test = "F")
+message("\n2 x 2 ANOVA (Type III) on shopping satisfaction:")
+print(anova_sat)
+
+# Partial eta-squared: SS_effect / (SS_effect + SS_error)
+sse   <- sum(residuals(aov_sat)^2)
+eta_p <- anova_sat[["Sum of Sq"]] / (anova_sat[["Sum of Sq"]] + sse)
+anova_tab <- data.frame(
+  term           = rownames(anova_sat),
+  df             = 1L,
+  SS             = round(anova_sat[["Sum of Sq"]], 3),
+  F              = round(anova_sat[["F value"]], 2),
+  p              = signif(anova_sat[["Pr(>F)"]], 3),
+  partial_eta_sq = round(eta_p, 3)
+)
+anova_tab <- anova_tab[!is.na(anova_tab$F), ]
+message("\nPartial eta-squared (SS_effect / (SS_effect + SS_error)):")
+print(anova_tab[, c("term", "partial_eta_sq")])
+write.csv(anova_tab, "output/tables/study2_anova_satisfaction.csv", row.names = FALSE)
+message("Saved: output/tables/study2_anova_satisfaction.csv")
 
 
 # -----------------------------------------------------------------------------
