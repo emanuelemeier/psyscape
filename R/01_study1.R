@@ -2,8 +2,8 @@
 # STUDY 1 — Residual Infection-Related Fear, Health Anxiety, and
 #           Place Avoidance in Shared Service Environments
 #
-# Paper: "Post-Crisis Servicescapes: Vulnerability, Avoidance, and Evaluation 
-#         in Shared Service Environments"
+# Paper: "Shared but Feared: A Vulnerability-Sensitive Account of Consumer
+#         Responses to Post-Crisis Service Environments"
 #
 # Design:  Cross-sectional survey, N = 425 (after response-time exclusion)
 # Test:    SEM mediation model — Fear → Health Anxiety → Place Avoidance
